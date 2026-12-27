@@ -16,6 +16,11 @@ class Showtime extends Model
         return $this->belongsTo(Studio::class);
     }
 
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class);
+    }
+
     protected function casts():array
     {
         return [
