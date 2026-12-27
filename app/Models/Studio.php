@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Studio extends Model
+{
+    public function cinema()
+    {
+        return $this->belongsTo(Cinema::class);
+    }
+
+    public function seats()
+    {
+        return $this->hasMany(Seat::class);
+    }
+}
