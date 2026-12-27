@@ -6,5 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Showtime extends Model
 {
-    //
+    public function movie()
+    {
+        return $this->belongsTo(Movie::class);
+    }
+
+    public function studio()
+    {
+        return $this->belongsTo(Studio::class);
+    }
+
+    protected function casts():array
+    {
+        return [
+            'starts_at' => 'datetime',
+            'ends_at'   => 'datetime',
+        ];
+    }
 }
